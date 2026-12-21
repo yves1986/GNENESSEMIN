@@ -41,6 +41,11 @@ document.addEventListener('DOMContentLoaded', function () {
         displayProperties(getResidences(), 'residences-full-grid');
     }
 
+    // Charger la sélection Express Vente sur express-vente.html
+    if (document.getElementById('express-grid')) {
+        filterExpress('all');
+    }
+
     // Charger les maisons sur maisons.html
     if (document.getElementById('maisons-full-grid')) {
         displayProperties(getMaisons(), 'maisons-full-grid');
@@ -78,7 +83,7 @@ function displayProperties(properties, containerId) {
         else if (prop.duration === 'long') categoryLabel = 'Location longue durée';
 
         card.innerHTML = `
-            <div class="property-image" style="background-image: url('${prop.image}')">
+            <div class="property-image${prop.image ? '' : ' no-photo'}"${prop.image ? ` style="background-image: url('${prop.image}')"` : ''}>
                 <span class="property-category">${categoryLabel}</span>
             </div>
             <div class="property-info">
@@ -103,8 +108,7 @@ function displayProperties(properties, containerId) {
 
 // ===== AFFICHER LES DÉTAILS (MODAL) =====
 function showDetails(id) {
-    const allProperties = [...getResidences(), ...getMaisons(), ...getTerrains(), ...getLocations()];
-    const prop = allProperties.find(p => p.id === id);
+    const prop = getAllProperties().find(p => p.id === id);
 
     if (!prop) return;
 
@@ -117,7 +121,7 @@ function showDetails(id) {
         <div class="modal-overlay" onclick="closeModal()">
             <div class="modal-content" onclick="event.stopPropagation()">
                 <button class="modal-close" onclick="closeModal()">✕</button>
-                <img src="${prop.image}" alt="${prop.title}" class="modal-image">
+                ${prop.image ? `<img src="${prop.image}" alt="${prop.title}" class="modal-image">` : ''}
                 <div class="modal-body">
                     <h2>${prop.title}</h2>
                     <div class="modal-price">${prop.price}</div>
@@ -177,11 +181,10 @@ function displayTestimonials() {
 }
 
 // ===== AFFICHER LES PARTENAIRES =====
-function displayPartners() {
+function displayPartners(partenairesList = getPartenaires()) {
     const container = document.getElementById('partners-grid');
     if (!container) return;
 
-    const partenairesList = getPartenaires();
     container.innerHTML = '';
 
     partenairesList.forEach(p => {
@@ -193,6 +196,34 @@ function displayPartners() {
             <p>${p.description}</p>
         `;
         container.appendChild(card);
+    });
+}
+
+// ===== FILTRES PARTENAIRES (partenaires.html) =====
+function filterPartners(category) {
+    const partenairesList = category === 'all'
+        ? getPartenaires()
+        : getPartenaires().filter(p => p.category === category);
+
+    displayPartners(partenairesList);
+    setActiveFilter(category);
+}
+
+// ===== FILTRES EXPRESS VENTE (express-vente.html) =====
+function filterExpress(type) {
+    let expressList = getExpressProperties();
+    if (type !== 'all') {
+        expressList = expressList.filter(p => p.type === type);
+    }
+
+    displayProperties(expressList, 'express-grid');
+    setActiveFilter(type);
+}
+
+// Met en surbrillance le bouton de filtre correspondant (attribut data-filter)
+function setActiveFilter(filter) {
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === filter);
     });
 }
 

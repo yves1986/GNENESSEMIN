@@ -404,6 +404,20 @@ h2 {
     position: relative;
 }
 
+.property-image.no-photo {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.property-image.no-photo::after {
+    content: "📷 Photo à venir";
+    color: white;
+    font-weight: 600;
+    opacity: 0.9;
+}
+
 .property-category {
     position: absolute;
     top: 16px;

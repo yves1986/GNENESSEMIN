@@ -11,7 +11,7 @@ const residences = [
         beds: 2,
         baths: 1,
         area: "120 m²",
-        image: "images/villa.jpg",
+        image: "images/residences/banque-des-residences/studio-plateau/photo-02.jpeg",
         description: "Appartement moderne au cœur du Plateau, idéal pour hommes d'affaires. Entièrement équipé et sécurisé avec vue imprenable sur la ville.",
         type: "location",
         duration: "court"
@@ -25,7 +25,7 @@ const residences = [
         beds: 3,
         baths: 2,
         area: "200 m²",
-        image: "images/bcl869-hotel-4340863_1920.jpg",
+        image: "images/residences/banque-des-residences/angre-7e-tranche-3-pieces/photo-06.jpeg",
         description: "Appartement haut standing avec jardin privé, accès piscine et salle de sport. Parfait pour les séjours d'affaires.",
         type: "location",
         duration: "court"
@@ -39,7 +39,7 @@ const residences = [
         beds: 3,
         baths: 2,
         area: "180 m²",
-        image: "images/pexels-bed-1839183.jpg",
+        image: "images/residences/banque-des-residences/riviera-bonoumin-dgmp/photo-01.jpg",
         description: "Bel appartement avec vue sur la lagune, prestations haut de gamme. Quartier résidentiel calme et sécurisé.",
         type: "location",
         duration: "court"
@@ -57,7 +57,7 @@ const maisons = [
         beds: 5,
         baths: 4,
         area: "450 m²",
-        image: "images/maisons/villa1.jpg",
+        image: "images/residences/banque-des-residences/angre-8e-tranche-villa-6-pieces/photo-08.jpg",
         description: "Villa d'exception avec piscine à débordement, spa privé et vue imprenable. Prestations luxueuses, matériaux nobles.",
         type: "vente"
     },
@@ -70,7 +70,7 @@ const maisons = [
         beds: 4,
         baths: 3,
         area: "350 m²",
-        image: "images/maisons/villa2.jpg",
+        image: "images/residences/banque-des-residences/villa-bingerville/photo-01.jpg",
         description: "Villa moderne avec grand jardin, piscine et dépendances. Idéal pour famille nombreuse ou réceptions.",
         type: "vente"
     },
@@ -83,7 +83,7 @@ const maisons = [
         beds: 3,
         baths: 2,
         area: "220 m²",
-        image: "images/maisons/villa3.jpg",
+        image: "",
         description: "Maison contemporaine, prestations de qualité. Proche de toutes commodités, quartier recherché.",
         type: "vente"
     }
@@ -98,7 +98,7 @@ const terrains = [
         price: "25 000 000 FCFA",
         location: "Riviera 3, Cocody",
         area: "500 m²",
-        image: "images/terrains/terrain1.jpg",
+        image: "",
         description: "Terrain constructible viabilisé. Titre foncier disponible. Quartier résidentiel en pleine expansion.",
         type: "vente"
     },
@@ -109,7 +109,7 @@ const terrains = [
         price: "45 000 000 FCFA",
         location: "Angré, Cocody",
         area: "800 m²",
-        image: "images/terrains/terrain2.jpg",
+        image: "",
         description: "Grand terrain plat, idéal pour villa ou lotissement. Proche de toutes commodités.",
         type: "vente"
     },
@@ -120,7 +120,7 @@ const terrains = [
         price: "18 000 000 FCFA",
         location: "Bingerville",
         area: "450 m²",
-        image: "images/terrains/terrain3.jpg",
+        image: "",
         description: "Terrain calme, vue sur lagune. Cadre verdoyant, parfait pour maison de famille.",
         type: "vente"
     }
@@ -137,7 +137,7 @@ const locations = [
         beds: 3,
         baths: 2,
         area: "200 m²",
-        image: "images/residences/appartment1.jpg",
+        image: "images/residences/banque-des-residences/riviera-faya-penthouse-4-pieces/photo-08.jpeg",
         description: "Penthouse avec terrasse panoramique, jacuzzi et services hôteliers inclus. Vue exceptionnelle sur la ville.",
         type: "location",
         duration: "court"
@@ -151,7 +151,7 @@ const locations = [
         beds: 1,
         baths: 1,
         area: "50 m²",
-        image: "images/residences/appartment2.jpg",
+        image: "images/residences/banque-des-residences/marcory-studio-2/photo-09.jpg",
         description: "Studio moderne et fonctionnel, proche de toutes commodités. Idéal pour jeune actif ou étudiant.",
         type: "location",
         duration: "long"
@@ -165,7 +165,7 @@ const locations = [
         beds: 3,
         baths: 2,
         area: "150 m²",
-        image: "images/maisons/villa1.jpg",
+        image: "",
         description: "Duplex spacieux avec terrasse, quartier calme et résidentiel. Idéal pour famille.",
         type: "location",
         duration: "long"
@@ -226,13 +226,17 @@ const temoignages = [
 
 // ===== PARTENAIRES =====
 const partenaires = [
-    { id: 1, name: "Hôtel Ivoire", icon: "🏨", description: "Partenariat exclusif" },
-    { id: 2, name: "Hôtel Tiama", icon: "🏨", description: "Partenaire officiel" },
-    { id: 3, name: "Groupe Nasa", icon: "🏢", description: "Logements d'entreprise" },
-    { id: 4, name: "Orange CI", icon: "📱", description: "Partenaire télécom" },
-    { id: 5, name: "Ecobank", icon: "🏦", description: "Solutions financières" },
-    { id: 6, name: "Air France", icon: "✈️", description: "Voyages d'affaires" }
+    { id: 1, name: "Hôtel Ivoire", category: "hotel", icon: "🏨", description: "Partenariat exclusif" },
+    { id: 2, name: "Hôtel Tiama", category: "hotel", icon: "🏨", description: "Partenaire officiel" },
+    { id: 3, name: "Groupe Nasa", category: "entreprise", icon: "🏢", description: "Logements d'entreprise" },
+    { id: 4, name: "Orange CI", category: "entreprise", icon: "📱", description: "Partenaire télécom" },
+    { id: 5, name: "Ecobank", category: "entreprise", icon: "🏦", description: "Solutions financières" },
+    { id: 6, name: "Air France", category: "transport", icon: "✈️", description: "Voyages d'affaires" }
 ];
+
+// ===== SÉLECTION EXPRESS VENTE =====
+// Ids des biens mis en avant sur express-vente.html (ventes et locations)
+const expressSelectionIds = [4, 5, 7, 2, 10, 11];
 
 // Fonctions pour récupérer les données
 function getResidences() { return residences; }
@@ -241,3 +245,16 @@ function getTerrains() { return terrains; }
 function getLocations() { return locations; }
 function getTemoignages() { return temoignages; }
 function getPartenaires() { return partenaires; }
+
+// Tous les biens, toutes catégories confondues
+function getAllProperties() {
+    return [...residences, ...maisons, ...terrains, ...locations];
+}
+
+// Les biens de la sélection Express Vente, dans l'ordre de la sélection
+function getExpressProperties() {
+    const all = getAllProperties();
+    return expressSelectionIds
+        .map(id => all.find(p => p.id === id))
+        .filter(Boolean);
+}
