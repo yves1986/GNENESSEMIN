@@ -64,14 +64,26 @@ function displayProperties(properties, containerId) {
 
     container.innerHTML = '';
 
+    if (!properties.length) {
+        container.innerHTML = `
+            <div class="properties-empty">
+                <p>Aucun bien disponible dans cette catégorie pour le moment.</p>
+                <a href="https://wa.me/2250710076550?text=Bonjour%20Yves%2C%20je%20cherche%20un%20bien" class="btn btn-primary" target="_blank">📱 Dites-nous ce que vous cherchez</a>
+            </div>
+        `;
+        return;
+    }
+
     properties.forEach(prop => {
         const card = document.createElement('div');
         card.className = 'property-card';
 
         let detailsHtml = '';
+        if (prop.rooms) detailsHtml += `<span>🏠 ${prop.rooms} pièces</span>`;
         if (prop.beds) detailsHtml += `<span>🛏️ ${prop.beds} ch</span>`;
         if (prop.baths) detailsHtml += `<span>🚿 ${prop.baths} sdb</span>`;
-        detailsHtml += `<span>📐 ${prop.area}</span>`;
+        if (prop.area) detailsHtml += `<span>📐 ${prop.area}</span>`;
+        if (prop.features && prop.features.some(f => f.startsWith('Piscine'))) detailsHtml += `<span>🏊 Piscine</span>`;
 
         let categoryLabel = '';
         if (prop.category === 'residence') categoryLabel = 'Résidence';
@@ -113,9 +125,17 @@ function showDetails(id) {
     if (!prop) return;
 
     let detailsHtml = '';
+    if (prop.rooms) detailsHtml += `<span>🏠 ${prop.rooms} pièces</span>`;
     if (prop.beds) detailsHtml += `<span>🛏️ ${prop.beds} chambres</span>`;
     if (prop.baths) detailsHtml += `<span>🚿 ${prop.baths} salles de bain</span>`;
-    detailsHtml += `<span>📐 ${prop.area}</span>`;
+    if (prop.area) detailsHtml += `<span>📐 ${prop.area}</span>`;
+
+    const featuresHtml = prop.features && prop.features.length
+        ? `<ul class="modal-features">${prop.features.map(f => `<li>✓ ${f}</li>`).join('')}</ul>`
+        : '';
+    const availabilityHtml = prop.availability
+        ? `<p class="modal-availability">📅 ${prop.availability}</p>`
+        : '';
 
     const modalHtml = `
         <div class="modal-overlay" onclick="closeModal()">
@@ -130,6 +150,8 @@ function showDetails(id) {
                     <div class="modal-description">
                         <strong>Description complète :</strong>
                         <p>${prop.description}</p>
+                        ${availabilityHtml}
+                        ${featuresHtml}
                     </div>
                     <div class="modal-buttons">
                         <a href="https://wa.me/2250710076550?text=Bonjour%20Yves%2C%20je%20souhaite%20plus%20d'informations%20sur%20${encodeURIComponent(prop.title)}" 
@@ -338,6 +360,21 @@ modalStyles.textContent = `
         margin-bottom: 32px;
     }
     
+    .modal-features {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 6px 16px;
+        margin-top: 16px;
+        padding: 0;
+        color: var(--gray-dark);
+    }
+
+    .modal-availability {
+        font-weight: 600;
+        color: var(--secondary) !important;
+    }
+
     .modal-description p {
         color: var(--gray-dark);
         margin-top: 8px;
