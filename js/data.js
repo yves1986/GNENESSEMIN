@@ -363,7 +363,7 @@ const locations = [
         "price": "450 000 FCFA/nuit",
         "location": "Deux Plateaux Vallon, Cocody",
         "rooms": 6,
-        "image": "images/residences/banque-des-residences/deux-plateaux-vallon-villa-6-pieces/photo-01.jpg",
+        "image": "",
         "features": [
             "Piscine privée",
             "Bureau",
