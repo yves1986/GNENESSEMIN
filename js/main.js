@@ -41,6 +41,11 @@ document.addEventListener('DOMContentLoaded', function () {
         displayProperties(getResidences(), 'residences-full-grid');
     }
 
+    // Charger la sélection Express Vente sur express-vente.html
+    if (document.getElementById('express-grid')) {
+        filterExpress('all');
+    }
+
     // Charger les maisons sur maisons.html
     if (document.getElementById('maisons-full-grid')) {
         displayProperties(getMaisons(), 'maisons-full-grid');
@@ -59,14 +64,26 @@ function displayProperties(properties, containerId) {
 
     container.innerHTML = '';
 
+    if (!properties.length) {
+        container.innerHTML = `
+            <div class="properties-empty">
+                <p>Aucun bien disponible dans cette catégorie pour le moment.</p>
+                <a href="https://wa.me/2250710076550?text=Bonjour%20Yves%2C%20je%20cherche%20un%20bien" class="btn btn-primary" target="_blank">📱 Dites-nous ce que vous cherchez</a>
+            </div>
+        `;
+        return;
+    }
+
     properties.forEach(prop => {
         const card = document.createElement('div');
         card.className = 'property-card';
 
         let detailsHtml = '';
+        if (prop.rooms) detailsHtml += `<span>🏠 ${prop.rooms} pièces</span>`;
         if (prop.beds) detailsHtml += `<span>🛏️ ${prop.beds} ch</span>`;
         if (prop.baths) detailsHtml += `<span>🚿 ${prop.baths} sdb</span>`;
-        detailsHtml += `<span>📐 ${prop.area}</span>`;
+        if (prop.area) detailsHtml += `<span>📐 ${prop.area}</span>`;
+        if (prop.features && prop.features.some(f => f.startsWith('Piscine'))) detailsHtml += `<span>🏊 Piscine</span>`;
 
         let categoryLabel = '';
         if (prop.category === 'residence') categoryLabel = 'Résidence';
@@ -78,7 +95,7 @@ function displayProperties(properties, containerId) {
         else if (prop.duration === 'long') categoryLabel = 'Location longue durée';
 
         card.innerHTML = `
-            <div class="property-image" style="background-image: url('${prop.image}')">
+            <div class="property-image${prop.image ? '' : ' no-photo'}"${prop.image ? ` style="background-image: url('${prop.image}')"` : ''}>
                 <span class="property-category">${categoryLabel}</span>
             </div>
             <div class="property-info">
@@ -103,21 +120,28 @@ function displayProperties(properties, containerId) {
 
 // ===== AFFICHER LES DÉTAILS (MODAL) =====
 function showDetails(id) {
-    const allProperties = [...getResidences(), ...getMaisons(), ...getTerrains(), ...getLocations()];
-    const prop = allProperties.find(p => p.id === id);
+    const prop = getAllProperties().find(p => p.id === id);
 
     if (!prop) return;
 
     let detailsHtml = '';
+    if (prop.rooms) detailsHtml += `<span>🏠 ${prop.rooms} pièces</span>`;
     if (prop.beds) detailsHtml += `<span>🛏️ ${prop.beds} chambres</span>`;
     if (prop.baths) detailsHtml += `<span>🚿 ${prop.baths} salles de bain</span>`;
-    detailsHtml += `<span>📐 ${prop.area}</span>`;
+    if (prop.area) detailsHtml += `<span>📐 ${prop.area}</span>`;
+
+    const featuresHtml = prop.features && prop.features.length
+        ? `<ul class="modal-features">${prop.features.map(f => `<li>✓ ${f}</li>`).join('')}</ul>`
+        : '';
+    const availabilityHtml = prop.availability
+        ? `<p class="modal-availability">📅 ${prop.availability}</p>`
+        : '';
 
     const modalHtml = `
         <div class="modal-overlay" onclick="closeModal()">
             <div class="modal-content" onclick="event.stopPropagation()">
                 <button class="modal-close" onclick="closeModal()">✕</button>
-                <img src="${prop.image}" alt="${prop.title}" class="modal-image">
+                ${prop.image ? `<img src="${prop.image}" alt="${prop.title}" class="modal-image">` : ''}
                 <div class="modal-body">
                     <h2>${prop.title}</h2>
                     <div class="modal-price">${prop.price}</div>
@@ -126,6 +150,8 @@ function showDetails(id) {
                     <div class="modal-description">
                         <strong>Description complète :</strong>
                         <p>${prop.description}</p>
+                        ${availabilityHtml}
+                        ${featuresHtml}
                     </div>
                     <div class="modal-buttons">
                         <a href="https://wa.me/2250710076550?text=Bonjour%20Yves%2C%20je%20souhaite%20plus%20d'informations%20sur%20${encodeURIComponent(prop.title)}" 
@@ -177,11 +203,10 @@ function displayTestimonials() {
 }
 
 // ===== AFFICHER LES PARTENAIRES =====
-function displayPartners() {
+function displayPartners(partenairesList = getPartenaires()) {
     const container = document.getElementById('partners-grid');
     if (!container) return;
 
-    const partenairesList = getPartenaires();
     container.innerHTML = '';
 
     partenairesList.forEach(p => {
@@ -193,6 +218,34 @@ function displayPartners() {
             <p>${p.description}</p>
         `;
         container.appendChild(card);
+    });
+}
+
+// ===== FILTRES PARTENAIRES (partenaires.html) =====
+function filterPartners(category) {
+    const partenairesList = category === 'all'
+        ? getPartenaires()
+        : getPartenaires().filter(p => p.category === category);
+
+    displayPartners(partenairesList);
+    setActiveFilter(category);
+}
+
+// ===== FILTRES EXPRESS VENTE (express-vente.html) =====
+function filterExpress(type) {
+    let expressList = getExpressProperties();
+    if (type !== 'all') {
+        expressList = expressList.filter(p => p.type === type);
+    }
+
+    displayProperties(expressList, 'express-grid');
+    setActiveFilter(type);
+}
+
+// Met en surbrillance le bouton de filtre correspondant (attribut data-filter)
+function setActiveFilter(filter) {
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === filter);
     });
 }
 
@@ -307,6 +360,21 @@ modalStyles.textContent = `
         margin-bottom: 32px;
     }
     
+    .modal-features {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 6px 16px;
+        margin-top: 16px;
+        padding: 0;
+        color: var(--gray-dark);
+    }
+
+    .modal-availability {
+        font-weight: 600;
+        color: var(--secondary) !important;
+    }
+
     .modal-description p {
         color: var(--gray-dark);
         margin-top: 8px;

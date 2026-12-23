@@ -1,174 +1,384 @@
 // ===== DONNÉES DES BIENS =====
+// Tous les biens sont meublés, en location courte durée (long séjour : prix à revoir).
+// image: "" affiche « Photo à venir » sur la fiche.
 
-// Résidences
+// Appartements meublés (page Résidences)
 const residences = [
     {
-        id: 1,
-        title: "Appartement Moderne Plateau",
-        category: "residence",
-        price: "85 000 FCFA/nuit",
-        location: "Plateau, Abidjan",
-        beds: 2,
-        baths: 1,
-        area: "120 m²",
-        image: "images/villa.jpg",
-        description: "Appartement moderne au cœur du Plateau, idéal pour hommes d'affaires. Entièrement équipé et sécurisé avec vue imprenable sur la ville.",
-        type: "location",
-        duration: "court"
+        "id": 1,
+        "title": "Penthouse meublé 4 pièces",
+        "category": "residence",
+        "price": "100 000 FCFA/nuit",
+        "location": "Riviera Faya, Jules Verne, Cocody",
+        "rooms": 4,
+        "image": "images/residences/banque-des-residences/riviera-faya-penthouse-4-pieces/photo-08.jpeg",
+        "features": [
+            "Balcon avec belle vue",
+            "Wifi haut débit",
+            "Canal+",
+            "TV Android avec Netflix",
+            "Chambres autonomes et spacieuses",
+            "Cuisine équipée",
+            "Garage"
+        ],
+        "description": "Penthouse meublé de 4 pièces à la Riviera Faya (Jules Verne). Possible en 3 pièces à 80 000 FCFA/nuit. Long séjour : prix à revoir ensemble.",
+        "type": "location",
+        "duration": "court"
     },
     {
-        id: 2,
-        title: "Résidence Les Jardins",
-        category: "residence",
-        price: "150 000 FCFA/nuit",
-        location: "Cocody Angré",
-        beds: 3,
-        baths: 2,
-        area: "200 m²",
-        image: "images/bcl869-hotel-4340863_1920.jpg",
-        description: "Appartement haut standing avec jardin privé, accès piscine et salle de sport. Parfait pour les séjours d'affaires.",
-        type: "location",
-        duration: "court"
+        "id": 2,
+        "title": "Appartement meublé 2 pièces",
+        "category": "residence",
+        "price": "40 000 FCFA/nuit",
+        "location": "Riviera Faya, Jules Verne, Cocody",
+        "rooms": 2,
+        "image": "images/residences/2-pieces-faya-jules-vernes/photo-07.jpg",
+        "features": [
+            "Balcon avec belle vue",
+            "Wifi haut débit",
+            "Canal+",
+            "TV Android avec Netflix",
+            "Chambres autonomes et spacieuses",
+            "Cuisine équipée",
+            "Garage"
+        ],
+        "description": "Appartement meublé de 2 pièces à la Riviera Faya (Jules Verne). Long séjour : prix à revoir ensemble.",
+        "type": "location",
+        "duration": "court"
     },
     {
-        id: 3,
-        title: "Appartement Riviera 3",
-        category: "residence",
-        price: "130 000 FCFA/nuit",
-        location: "Riviera 3, Cocody",
-        beds: 3,
-        baths: 2,
-        area: "180 m²",
-        image: "images/pexels-bed-1839183.jpg",
-        description: "Bel appartement avec vue sur la lagune, prestations haut de gamme. Quartier résidentiel calme et sécurisé.",
-        type: "location",
-        duration: "court"
+        "id": 3,
+        "title": "Appartement meublé 3 pièces",
+        "category": "residence",
+        "price": "70 000 FCFA/nuit",
+        "location": "Angré Nouveau CHU, Cocody",
+        "rooms": 3,
+        "image": "",
+        "features": [
+            "Machine à laver",
+            "Balcon avec belle vue",
+            "Wifi haut débit",
+            "Canal+",
+            "TV Android avec Netflix",
+            "Chambres autonomes et spacieuses",
+            "Cuisine équipée",
+            "Garage"
+        ],
+        "description": "Appartement meublé de 3 pièces à Angré, quartier du Nouveau CHU. Long séjour : prix à revoir ensemble.",
+        "type": "location",
+        "duration": "court"
+    },
+    {
+        "id": 4,
+        "title": "Appartement meublé 4 pièces",
+        "category": "residence",
+        "price": "90 000 FCFA/nuit",
+        "location": "Angré Nouveau CHU, Cocody",
+        "rooms": 4,
+        "image": "",
+        "features": [
+            "Machine à laver",
+            "Balcon avec belle vue",
+            "Wifi haut débit",
+            "Canal+",
+            "TV Android avec Netflix",
+            "Chambres autonomes et spacieuses",
+            "Cuisine équipée",
+            "Garage"
+        ],
+        "description": "Appartement meublé de 4 pièces à Angré, quartier du Nouveau CHU. Long séjour : prix à revoir ensemble.",
+        "type": "location",
+        "duration": "court"
+    },
+    {
+        "id": 5,
+        "title": "Appartement meublé 3 pièces",
+        "category": "residence",
+        "price": "70 000 FCFA/nuit",
+        "location": "Angré 7e tranche, Cocody",
+        "rooms": 3,
+        "image": "images/residences/banque-des-residences/angre-7e-tranche-3-pieces/photo-06.jpeg",
+        "features": [
+            "Ascenseur",
+            "Machine à laver",
+            "Balcon avec belle vue",
+            "Wifi haut débit",
+            "Canal+",
+            "TV Android avec Netflix",
+            "Chambres autonomes et spacieuses",
+            "Cuisine équipée",
+            "Garage"
+        ],
+        "description": "Appartement meublé de 3 pièces à Angré 7e tranche, immeuble avec ascenseur. Long séjour : prix à revoir ensemble.",
+        "type": "location",
+        "duration": "court"
+    },
+    {
+        "id": 6,
+        "title": "Appartement meublé 2 pièces",
+        "category": "residence",
+        "price": "40 000 FCFA/nuit",
+        "location": "Angré 7e tranche, Cocody",
+        "rooms": 2,
+        "image": "images/residences/banque-des-residences/angre-7e-tranche-2-pieces/photo-04.jpeg",
+        "features": [
+            "Ascenseur",
+            "Machine à laver",
+            "Balcon avec belle vue",
+            "Wifi haut débit",
+            "Canal+",
+            "TV Android avec Netflix",
+            "Chambres autonomes et spacieuses",
+            "Cuisine équipée",
+            "Garage"
+        ],
+        "description": "Appartement meublé de 2 pièces à Angré 7e tranche, immeuble avec ascenseur. Long séjour : prix à revoir ensemble.",
+        "type": "location",
+        "duration": "court"
+    },
+    {
+        "id": 7,
+        "title": "Appartement meublé 2 pièces",
+        "category": "residence",
+        "price": "40 000 FCFA/nuit",
+        "location": "Riviera M'badon (ambassade de Chine), Cocody",
+        "rooms": 2,
+        "image": "images/residences/banque-des-residences/riviera-mbadon/photo-11.jpg",
+        "features": [
+            "Ascenseur",
+            "Machine à laver",
+            "Balcon avec belle vue",
+            "Wifi haut débit",
+            "Canal+",
+            "TV Android avec Netflix",
+            "Chambres autonomes et spacieuses",
+            "Cuisine équipée",
+            "Garage"
+        ],
+        "description": "Appartement meublé de 2 pièces à la Riviera M'badon, près de l'ambassade de Chine. Long séjour : prix à revoir ensemble.",
+        "type": "location",
+        "duration": "court"
+    },
+    {
+        "id": 8,
+        "title": "Appartement meublé 2 pièces avec piscine",
+        "category": "residence",
+        "price": "70 000 FCFA/nuit",
+        "location": "Plateau, Abidjan",
+        "rooms": 2,
+        "image": "",
+        "features": [
+            "Piscine",
+            "Ascenseur",
+            "Machine à laver",
+            "Balcon avec belle vue",
+            "Wifi haut débit",
+            "Canal+",
+            "TV Android avec Netflix",
+            "Chambres autonomes et spacieuses",
+            "Cuisine équipée",
+            "Garage"
+        ],
+        "description": "Appartement meublé de 2 pièces au Plateau, résidence avec piscine et ascenseur. Long séjour : prix à revoir ensemble.",
+        "type": "location",
+        "duration": "court"
+    },
+    {
+        "id": 9,
+        "title": "Appartement meublé 2 pièces",
+        "category": "residence",
+        "price": "40 000 FCFA/nuit",
+        "location": "Attoban, Cocody",
+        "rooms": 2,
+        "image": "",
+        "features": [
+            "Balcon avec belle vue",
+            "Wifi haut débit",
+            "Canal+",
+            "TV Android avec Netflix",
+            "Chambres autonomes et spacieuses",
+            "Cuisine équipée",
+            "Garage"
+        ],
+        "description": "Appartement meublé de 2 pièces à Attoban. Long séjour : prix à revoir ensemble.",
+        "type": "location",
+        "duration": "court"
+    },
+    {
+        "id": 10,
+        "title": "Appartement meublé 4 pièces",
+        "category": "residence",
+        "price": "150 000 FCFA/nuit",
+        "location": "Zone 4 (Kaizer), Marcory",
+        "rooms": 4,
+        "image": "images/residences/banque-des-residences/zone-4-kaizer-appartement-4-pieces/photo-11.jpeg",
+        "features": [
+            "Piscine",
+            "Salle de sport",
+            "Balcon avec belle vue",
+            "Wifi haut débit",
+            "Canal+",
+            "TV Android avec Netflix",
+            "Chambres autonomes et spacieuses",
+            "Cuisine équipée",
+            "Garage"
+        ],
+        "description": "Appartement meublé de 4 pièces en Zone 4, au Kaizer, avec piscine et salle de sport dans la résidence. Possible en 3 pièces à 100 000 FCFA/nuit. Long séjour : prix à revoir ensemble.",
+        "type": "location",
+        "duration": "court"
+    },
+    {
+        "id": 11,
+        "title": "Appartement meublé 2 pièces",
+        "category": "residence",
+        "price": "70 000 FCFA/nuit",
+        "location": "Zone 4 (Kaizer), Marcory",
+        "rooms": 2,
+        "image": "images/residences/zone-4-deux-pieces/photo-07.jpeg",
+        "features": [
+            "Piscine",
+            "Salle de sport",
+            "Balcon avec belle vue",
+            "Wifi haut débit",
+            "Canal+",
+            "TV Android avec Netflix",
+            "Chambres autonomes et spacieuses",
+            "Cuisine équipée",
+            "Garage"
+        ],
+        "description": "Appartement meublé de 2 pièces en Zone 4, au Kaizer, avec piscine et salle de sport dans la résidence. Long séjour : prix à revoir ensemble.",
+        "type": "location",
+        "duration": "court",
+        "availability": "Occupé du 15 avril au 14 juin 2026."
     }
 ];
 
-// Maisons à vendre
-const maisons = [
-    {
-        id: 4,
-        title: "Villa Océane Prestige",
-        category: "maison",
-        price: "350 000 000 FCFA",
-        location: "Angré, Cocody",
-        beds: 5,
-        baths: 4,
-        area: "450 m²",
-        image: "images/maisons/villa1.jpg",
-        description: "Villa d'exception avec piscine à débordement, spa privé et vue imprenable. Prestations luxueuses, matériaux nobles.",
-        type: "vente"
-    },
-    {
-        id: 5,
-        title: "Villa KABI Executive",
-        category: "maison",
-        price: "200 000 000 FCFA",
-        location: "Bingerville",
-        beds: 4,
-        baths: 3,
-        area: "350 m²",
-        image: "images/maisons/villa2.jpg",
-        description: "Villa moderne avec grand jardin, piscine et dépendances. Idéal pour famille nombreuse ou réceptions.",
-        type: "vente"
-    },
-    {
-        id: 6,
-        title: "Maison de standing Marcory",
-        category: "maison",
-        price: "95 000 000 FCFA",
-        location: "Marcory, Abidjan",
-        beds: 3,
-        baths: 2,
-        area: "220 m²",
-        image: "images/maisons/villa3.jpg",
-        description: "Maison contemporaine, prestations de qualité. Proche de toutes commodités, quartier recherché.",
-        type: "vente"
-    }
-];
+// Maisons à vendre : aucune pour le moment
+const maisons = [];
 
-// Terrains
-const terrains = [
-    {
-        id: 7,
-        title: "Terrain Riviera 3",
-        category: "terrain",
-        price: "25 000 000 FCFA",
-        location: "Riviera 3, Cocody",
-        area: "500 m²",
-        image: "images/terrains/terrain1.jpg",
-        description: "Terrain constructible viabilisé. Titre foncier disponible. Quartier résidentiel en pleine expansion.",
-        type: "vente"
-    },
-    {
-        id: 8,
-        title: "Terrain Angré",
-        category: "terrain",
-        price: "45 000 000 FCFA",
-        location: "Angré, Cocody",
-        area: "800 m²",
-        image: "images/terrains/terrain2.jpg",
-        description: "Grand terrain plat, idéal pour villa ou lotissement. Proche de toutes commodités.",
-        type: "vente"
-    },
-    {
-        id: 9,
-        title: "Terrain Bingerville",
-        category: "terrain",
-        price: "18 000 000 FCFA",
-        location: "Bingerville",
-        area: "450 m²",
-        image: "images/terrains/terrain3.jpg",
-        description: "Terrain calme, vue sur lagune. Cadre verdoyant, parfait pour maison de famille.",
-        type: "vente"
-    }
-];
+// Terrains à vendre : aucun pour le moment
+const terrains = [];
 
-// Locations (courte et longue durée)
+// Villas meublées (page Location)
 const locations = [
     {
-        id: 10,
-        title: "Penthouse de Luxe",
-        category: "location",
-        price: "90 000 FCFA/nuit",
-        location: "Cocody",
-        beds: 3,
-        baths: 2,
-        area: "200 m²",
-        image: "images/residences/appartment1.jpg",
-        description: "Penthouse avec terrasse panoramique, jacuzzi et services hôteliers inclus. Vue exceptionnelle sur la ville.",
-        type: "location",
-        duration: "court"
+        "id": 12,
+        "title": "Villa duplex meublée 5 pièces",
+        "category": "location",
+        "price": "130 000 FCFA/nuit",
+        "location": "Angré Château, cité Groupement 4000, Cocody",
+        "rooms": 5,
+        "image": "images/residences/banque-des-residences/villa-chateau/photo-02.jpg",
+        "features": [
+            "Machine à laver",
+            "Petit jardin",
+            "Wifi haut débit",
+            "Canal+",
+            "TV Android avec Netflix",
+            "Chambres autonomes et spacieuses",
+            "Cuisine équipée",
+            "Garage"
+        ],
+        "description": "Villa duplex meublée de 5 pièces près du lycée d'Angré, au Château, en face de la Sococé, dans la cité Groupement 4000. Possible en 4 pièces à 110 000 FCFA/nuit. Long séjour : prix à revoir ensemble.",
+        "type": "location",
+        "duration": "court",
+        "availability": "Occupée du 1er au 31 mai 2026, disponible à partir du 1er juin 2026."
     },
     {
-        id: 11,
-        title: "Studio Cosy Marcory",
-        category: "location",
-        price: "450 000 FCFA/mois",
-        location: "Marcory, Abidjan",
-        beds: 1,
-        baths: 1,
-        area: "50 m²",
-        image: "images/residences/appartment2.jpg",
-        description: "Studio moderne et fonctionnel, proche de toutes commodités. Idéal pour jeune actif ou étudiant.",
-        type: "location",
-        duration: "long"
+        "id": 13,
+        "title": "Villa duplex meublée 4 pièces avec piscine",
+        "category": "location",
+        "price": "300 000 FCFA/nuit",
+        "location": "Golf, Cocody",
+        "rooms": 4,
+        "image": "images/residences/banque-des-residences/golf-villa-4-pieces/photo-05.jpg",
+        "features": [
+            "Piscine privée",
+            "Machine à laver",
+            "Petit jardin",
+            "Wifi haut débit",
+            "Canal+",
+            "TV Android avec Netflix",
+            "Chambres autonomes et spacieuses",
+            "Cuisine équipée",
+            "Garage"
+        ],
+        "description": "Villa duplex meublée de 4 pièces au Golf, avec piscine privée. Long séjour : prix à revoir ensemble.",
+        "type": "location",
+        "duration": "court"
     },
     {
-        id: 12,
-        title: "Duplex Yopougon",
-        category: "location",
-        price: "750 000 FCFA/mois",
-        location: "Yopougon, Abidjan",
-        beds: 3,
-        baths: 2,
-        area: "150 m²",
-        image: "images/maisons/villa1.jpg",
-        description: "Duplex spacieux avec terrasse, quartier calme et résidentiel. Idéal pour famille.",
-        type: "location",
-        duration: "long"
+        "id": 14,
+        "title": "Villa duplex meublée 5 pièces avec piscine",
+        "category": "location",
+        "price": "350 000 FCFA/nuit",
+        "location": "Riviera M'badon, Cocody",
+        "rooms": 5,
+        "image": "images/residences/banque-des-residences/riviera-mbadon-villa-5-pieces/photo-05.jpg",
+        "features": [
+            "Piscine privée",
+            "Machine à laver",
+            "Petit jardin",
+            "Wifi haut débit",
+            "Canal+",
+            "TV Android avec Netflix",
+            "Chambres autonomes et spacieuses",
+            "Cuisine équipée",
+            "Garage"
+        ],
+        "description": "Villa duplex meublée de 5 pièces à la Riviera M'badon, avec piscine privée. Long séjour : prix à revoir ensemble.",
+        "type": "location",
+        "duration": "court"
+    },
+    {
+        "id": 15,
+        "title": "Villa duplex meublée 6 pièces avec piscine",
+        "category": "location",
+        "price": "500 000 FCFA/nuit",
+        "location": "Angré 8e tranche, Cocody",
+        "rooms": 6,
+        "image": "images/residences/banque-des-residences/angre-8e-tranche-villa-6-pieces/photo-08.jpg",
+        "features": [
+            "Piscine privée",
+            "Salle de jeux",
+            "Salle de cinéma",
+            "Bureau",
+            "Machine à laver",
+            "Petit jardin",
+            "Wifi haut débit",
+            "Canal+",
+            "TV Android avec Netflix",
+            "Chambres autonomes et spacieuses",
+            "Cuisine équipée",
+            "Garage"
+        ],
+        "description": "Villa duplex meublée de 6 pièces à Angré 8e tranche : piscine privée, salle de jeux, salle de cinéma et bureau. Long séjour : prix à revoir ensemble.",
+        "type": "location",
+        "duration": "court"
+    },
+    {
+        "id": 16,
+        "title": "Villa duplex meublée 6 pièces avec piscine",
+        "category": "location",
+        "price": "450 000 FCFA/nuit",
+        "location": "Deux Plateaux Vallon, Cocody",
+        "rooms": 6,
+        "image": "",
+        "features": [
+            "Piscine privée",
+            "Bureau",
+            "Machine à laver",
+            "Grand jardin",
+            "Wifi haut débit",
+            "Canal+",
+            "TV Android avec Netflix",
+            "Chambres autonomes et spacieuses",
+            "Cuisine équipée",
+            "Garage"
+        ],
+        "description": "Villa duplex meublée de 6 pièces aux Deux Plateaux Vallon, avec piscine privée, bureau et grand jardin. Long séjour : prix à revoir ensemble.",
+        "type": "location",
+        "duration": "court"
     }
 ];
 
@@ -226,13 +436,17 @@ const temoignages = [
 
 // ===== PARTENAIRES =====
 const partenaires = [
-    { id: 1, name: "Hôtel Ivoire", icon: "🏨", description: "Partenariat exclusif" },
-    { id: 2, name: "Hôtel Tiama", icon: "🏨", description: "Partenaire officiel" },
-    { id: 3, name: "Groupe Nasa", icon: "🏢", description: "Logements d'entreprise" },
-    { id: 4, name: "Orange CI", icon: "📱", description: "Partenaire télécom" },
-    { id: 5, name: "Ecobank", icon: "🏦", description: "Solutions financières" },
-    { id: 6, name: "Air France", icon: "✈️", description: "Voyages d'affaires" }
+    { id: 1, name: "Hôtel Ivoire", category: "hotel", icon: "🏨", description: "Partenariat exclusif" },
+    { id: 2, name: "Hôtel Tiama", category: "hotel", icon: "🏨", description: "Partenaire officiel" },
+    { id: 3, name: "Groupe Nasa", category: "entreprise", icon: "🏢", description: "Logements d'entreprise" },
+    { id: 4, name: "Orange CI", category: "entreprise", icon: "📱", description: "Partenaire télécom" },
+    { id: 5, name: "Ecobank", category: "entreprise", icon: "🏦", description: "Solutions financières" },
+    { id: 6, name: "Air France", category: "transport", icon: "✈️", description: "Voyages d'affaires" }
 ];
+
+// ===== SÉLECTION EXPRESS VENTE =====
+// Ids des biens mis en avant sur express-vente.html (ventes et locations)
+const expressSelectionIds = [15, 16, 13, 1, 10, 5];
 
 // Fonctions pour récupérer les données
 function getResidences() { return residences; }
@@ -241,3 +455,16 @@ function getTerrains() { return terrains; }
 function getLocations() { return locations; }
 function getTemoignages() { return temoignages; }
 function getPartenaires() { return partenaires; }
+
+// Tous les biens, toutes catégories confondues
+function getAllProperties() {
+    return [...residences, ...maisons, ...terrains, ...locations];
+}
+
+// Les biens de la sélection Express Vente, dans l'ordre de la sélection
+function getExpressProperties() {
+    const all = getAllProperties();
+    return expressSelectionIds
+        .map(id => all.find(p => p.id === id))
+        .filter(Boolean);
+}

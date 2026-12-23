@@ -404,6 +404,33 @@ h2 {
     position: relative;
 }
 
+.properties-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 48px 24px;
+    background: var(--gray-light);
+    border-radius: 24px;
+    color: var(--gray);
+}
+
+.properties-empty p {
+    margin-bottom: 20px;
+}
+
+.property-image.no-photo {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.property-image.no-photo::after {
+    content: "📷 Photo à venir";
+    color: white;
+    font-weight: 600;
+    opacity: 0.9;
+}
+
 .property-category {
     position: absolute;
     top: 16px;
